@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolarSmart – Renewable Energy Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><span class="sun-icon">☀</span> SolarSmart</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Dashboard</a></li>
+    <li><a href="pages/weather.html">Weather AI</a></li>
+    <li><a href="pages/appliances.html">Appliances</a></li>
+    <li><a href="pages/bill.html">EB Bill</a></li>
+    <li><a href="pages/savings.html">Savings</a></li>
+    <li><a href="pages/carbon.html">Carbon</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🤖 AI-Powered Solar Intelligence</div>
+    <h1>Harness the Sun.<br><span class="accent">Smart. Clean. Tamil Nadu.</span></h1>
+    <p class="hero-sub">Real-time sunlight tracking, smart appliance alerts, EB bill calculation & carbon savings — all in one dashboard.</p>
+    <div class="hero-cta">
+      <a href="pages/weather.html" class="btn-primary">Check Today's Sunlight</a>
+      <a href="pages/bill.html" class="btn-outline">Calculate EB Bill</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="sun-animation">
+      <div class="sun-core">☀</div>
+      <div class="sun-ring r1"></div>
+      <div class="sun-ring r2"></div>
+      <div class="sun-ring r3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="live-stats">
+  <div class="container">
+    <div class="section-label">⚡ Live Today — Chennai, Tamil Nadu</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🌤</div>
+        <div class="stat-val" id="solar-today">7.2 kWh</div>
+        <div class="stat-label">Solar Generated Today</div>
+        <div class="stat-bar"><div class="bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔌</div>
+        <div class="stat-val" id="grid-today">1.8 kWh</div>
+        <div class="stat-label">Grid Electricity Used</div>
+        <div class="stat-bar"><div class="bar-fill red" style="width:18%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val" id="saved-today">₹ 64</div>
+        <div class="stat-label">Money Saved Today</div>
+        <div class="stat-bar"><div class="bar-fill green" style="width:80%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌿</div>
+        <div class="stat-val" id="co2-today">5.9 kg</div>
+        <div class="stat-label">CO₂ Avoided Today</div>
+        <div class="stat-bar"><div class="bar-fill teal" style="width:59%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alert-section">
+  <div class="container">
+    <div class="alert-card">
+      <div class="alert-left">
+        <div class="alert-icon">🌞</div>
+        <div>
+          <div class="alert-title">High Solar Intensity Detected!</div>
+          <div class="alert-msg">Current solar output is <strong>920 W/m²</strong>. Great time to run heavy appliances — AC, Washing Machine, Water Heater.</div>
+        </div>
+      </div>
+      <a href="pages/appliances.html" class="btn-alert">View Smart Suggestions →</a>
+    </div>
+  </div>
+</section>
+
+<section class="chart-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Weekly Solar Production</h2>
+      <p>Last 7 days — solar vs grid usage</p>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="weeklyChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="features-grid">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need</h2>
+      <p>Six powerful modules for complete solar energy management</p>
+    </div>
+    <div class="features">
+      <a href="pages/weather.html" class="feat-card">
+        <div class="feat-icon">🌤</div>
+        <h3>Weather AI</h3>
+        <p>AI-powered daily & hourly sunlight forecast. Know exactly how much solar energy to expect each day.</p>
+        <span class="feat-link">Explore →</span>
+      </a>
+      <a href="pages/appliances.html" class="feat-card">
+        <div class="feat-icon">🏠</div>
+        <h3>Smart Appliances</h3>
+        <p>Get notified when to run AC, TV, washing machine & more based on real-time solar intensity.</p>
+        <span class="feat-link">Explore →</span>
+      </a>
+      <a href="pages/bill.html" class="feat-card">
+        <div class="feat-icon">🧾</div>
+        <h3>EB Bill Calculator</h3>
+        <p>Tamil Nadu TNEB slab-based electricity bill calculator with solar offset & net metering credits.</p>
+        <span class="feat-link">Calculate →</span>
+      </a>
+      <a href="pages/savings.html" class="feat-card">
+        <div class="feat-icon">💰</div>
+        <h3>Savings Tracker</h3>
+        <p>Monthly, yearly savings from solar. See exact rupee savings vs grid electricity costs and ROI.</p>
+        <span class="feat-link">Track →</span>
+      </a>
+      <a href="pages/carbon.html" class="feat-card">
+        <div class="feat-icon">🌿</div>
+        <h3>Carbon Tracker</h3>
+        <p>Visualize your CO₂ emissions reduced. Equivalent trees planted, car km avoided & more milestones.</p>
+        <span class="feat-link">See Impact →</span>
+      </a>
+      <a href="pages/bill.html" class="feat-card highlight">
+        <div class="feat-icon">⚡</div>
+        <h3>Net Metering</h3>
+        <p>Track excess solar units exported to TNEB grid & credits earned at ₹2.25/unit on your EB bill.</p>
+        <span class="feat-link">View Credits →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand"><span class="sun-icon">☀</span> SolarSmart</div>
+    <p>Empowering Tamil Nadu homes with clean solar intelligence.</p>
+    <p class="footer-small">Built for the Renewable & Sustainable Energy Project · TNEB rates 2024 · CO₂ factor: India grid 0.82 kg/kWh</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const ctx = document.getElementById('weeklyChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [
+      { label: 'Solar (kWh)', data: [6.2,7.8,5.1,8.4,7.2,9.1,6.8], backgroundColor: '#F59E0B', borderRadius: 6 },
+      { label: 'Grid (kWh)', data: [2.1,1.4,3.2,0.9,1.8,0.5,2.3], backgroundColor: '#3B82F6', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#e2e8f0', font: { family: 'Space Grotesk' } } } },
+    scales: {
+      x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e3050' } },
+      y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e3050' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
